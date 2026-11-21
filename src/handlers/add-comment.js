@@ -1,4 +1,6 @@
-import { commentsData } from "../data/comments-data.js";
+
+import { postComment, fetchComments } from "../api/api.js";
+import { setCommentsData } from "../data/comments-data.js";
 import { renderComments } from "../modules/render-comments.js";
 import { updatePlaceholder } from "./placeholder.js";
 
@@ -12,37 +14,33 @@ export function initAddComment() {
     const name = nameInput.value.trim();
     const text = textInput.value.trim();
 
-    if (!name || !text) {
-      alert("Имя и комментарий обязательны!");
+    if (name.length < 3 || text.length < 3) {
+      alert("Имя и комментарий должны содержать минимум 3 символа!");
       return;
     }
 
-    const now = new Date();
+    addButton.disabled = true;
 
-    const date = now.toLocaleDateString("ru-RU");
+    postComment({ name, text })
+      .then(() => {
+        // После успешного добавления получаем обновлённый список
+        return fetchComments();
+      })
+      .then((data) => {
+        setCommentsData(data.comments);
 
-    const time = now.toLocaleTimeString("ru-RU", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+        renderComments();
 
-    const newComment = {
-      id: `comment-${Date.now()}`,
-      name: name,
-      date: date,
-      time: time,
-      text: text,
-      likes: 0,
-      liked: false,
-    };
+        nameInput.value = "";
+        textInput.value = "";
 
-    commentsData.push(newComment);
-
-    renderComments();
-
-    nameInput.value = "";
-    textInput.value = "";
-
-    updatePlaceholder();
+        updatePlaceholder();
+      })
+      .catch((error) => {
+        alert(error.message || "Произошла ошибка при добавлении комментария");
+      })
+      .finally(() => {
+        addButton.disabled = false;
+      });
   });
 }

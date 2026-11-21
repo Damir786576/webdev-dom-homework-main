@@ -7,11 +7,20 @@ export function renderComments() {
   commentsList.innerHTML = "";
 
   commentsData.forEach((comment) => {
+    const date = new Date(comment.date);
+
+    const formattedDate = date.toLocaleDateString("ru-RU");
+
+    const formattedTime = date.toLocaleTimeString("ru-RU", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
     const commentHTML = `
       <li class="comment" data-comment-id="${escapeHTML(comment.id)}">
         <div class="comment-header">
-          <div>${escapeHTML(comment.name)}</div>
-          <div>${escapeHTML(comment.date)} ${escapeHTML(comment.time)}</div>
+          <div>${escapeHTML(comment.author.name)}</div>
+          <div>${formattedDate} ${formattedTime}</div>
         </div>
 
         <div class="comment-body">
@@ -23,7 +32,7 @@ export function renderComments() {
             <span class="likes-counter">${comment.likes}</span>
 
             <button
-              class="like-button ${comment.liked ? "-active-like" : ""}"
+              class="like-button ${comment.isLiked ? "-active-like" : ""}"
               aria-label="Поставить лайк"
               type="button"
             ></button>
