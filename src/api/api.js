@@ -14,6 +14,7 @@ export function fetchComments() {
   });
 }
 
+
 export function postComment({ text, name }) {
   return fetch(API_URL, {
     method: "POST",
@@ -21,14 +22,17 @@ export function postComment({ text, name }) {
       text,
       name,
     }),
-  }).then(async (response) => {
-    const data = await response.json();
+  }).then((response) => {
+    return response.json().then((data) => {
+      if (!response.ok) {
+        throw new Error(
+          data.error || "Не удалось добавить комментарий"
+        );
+      }
 
-    if (!response.ok) {
-      throw new Error(data.error || "Не удалось добавить комментарий");
-    }
-
-    return data;
+      return data;
+    });
   });
 }
+
 

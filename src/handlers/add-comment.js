@@ -1,4 +1,3 @@
-
 import { postComment, fetchComments } from "../api/api.js";
 import { setCommentsData } from "../data/comments-data.js";
 import { renderComments } from "../modules/render-comments.js";
@@ -19,11 +18,13 @@ export function initAddComment() {
       return;
     }
 
+    const originalButtonText = addButton.textContent;
+
     addButton.disabled = true;
+    addButton.textContent = "Отправка...";
 
     postComment({ name, text })
       .then(() => {
-        // После успешного добавления получаем обновлённый список
         return fetchComments();
       })
       .then((data) => {
@@ -37,10 +38,13 @@ export function initAddComment() {
         updatePlaceholder();
       })
       .catch((error) => {
-        alert(error.message || "Произошла ошибка при добавлении комментария");
+        alert(
+          error.message || "Не удалось добавить комментарий"
+        );
       })
       .finally(() => {
         addButton.disabled = false;
+        addButton.textContent = originalButtonText;
       });
   });
 }
