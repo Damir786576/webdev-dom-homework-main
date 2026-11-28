@@ -1,4 +1,3 @@
-
 const PERSONAL_KEY = "damir-andreev";
 
 const API_URL = `https://wedev-api.sky.pro/api/v1/${PERSONAL_KEY}/comments`;
@@ -18,9 +17,6 @@ export function fetchComments() {
 export function postComment({ text, name }) {
   return fetch(API_URL, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify({
       text,
       name,
@@ -35,3 +31,4 @@ export function postComment({ text, name }) {
     return data;
   });
 }
+
