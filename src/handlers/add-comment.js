@@ -13,8 +13,13 @@ export function initAddComment() {
     const name = nameInput.value.trim();
     const text = textInput.value.trim();
 
-    if (name.length < 3 || text.length < 3) {
-      alert("Имя и комментарий должны содержать минимум 3 символа!");
+    if (name.length < 3) {
+      alert("Имя должно содержать минимум 3 символа!");
+      return;
+    }
+
+    if (text.length < 3) {
+      alert("Комментарий должен содержать минимум 3 символа!");
       return;
     }
 
@@ -38,9 +43,7 @@ export function initAddComment() {
         updatePlaceholder();
       })
       .catch((error) => {
-        alert(
-          error.message || "Не удалось добавить комментарий"
-        );
+        alert(error.message);
       })
       .finally(() => {
         addButton.disabled = false;

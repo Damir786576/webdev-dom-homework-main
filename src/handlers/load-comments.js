@@ -6,6 +6,7 @@ export function loadComments() {
   const loadingElement = document.querySelector(".comments-loading");
 
   loadingElement.style.display = "block";
+  loadingElement.textContent = "Загрузка комментариев...";
 
   fetchComments()
     .then((data) => {
@@ -16,7 +17,9 @@ export function loadComments() {
       loadingElement.style.display = "none";
     })
     .catch((error) => {
-      loadingElement.textContent =
-        error.message || "Не удалось загрузить комментарии";
+      loadingElement.style.display = "block";
+      loadingElement.textContent = error.message;
+
+      alert(error.message);
     });
 }
