@@ -21,7 +21,7 @@ export function renderComments() {
         <div class="comment-header">
           <div>${escapeHTML(comment.author.name)}</div>
           <div>${formattedDate} ${formattedTime}</div>
-        </div>
+        </div>  
 
         <div class="comment-body">
           <div class="comment-text">${escapeHTML(comment.text)}</div>

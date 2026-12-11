@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="login-container">
+    <h1>Вход</h1>
+
+    <form class="login-form">
+      <input
+        class="login-input"
+        type="text"
+        name="login"
+        placeholder="Логин"
+        required
+      >
+
+      <input
+        class="login-input"
+        type="password"
+        name="password"
+        placeholder="Пароль"
+        required
+      >
+
+      <button class="login-button" type="submit">
+        Войти
+      </button>
+    </form>
+
+    <p class="login-error"></p>
+
+    <a href="index.html">Вернуться к комментариям</a>
+  </div>
+
+  <script type="module" src="./src/login.js"></script>
+</body>
+</html>
